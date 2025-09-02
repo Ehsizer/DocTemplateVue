@@ -1,0 +1,101 @@
+body {
+  margin: 0;
+  font-family: 'Times New Roman', serif;
+  font-size: 14pt;
+  background-color: #f4f4f4;
+  color: #000;
+}
+
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 240px;
+  background-color: #333;
+  color: white;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.sidebar h2 {
+  font-size: 18px;
+  margin-bottom: 1rem;
+}
+
+.sidebar button {
+  display: block;
+  width: 100%;
+  background: none;
+  border: none;
+  color: white;
+  padding: 0.5rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.sidebar button:hover {
+  background-color: #444;
+}
+
+.editor-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.toolbar {
+  background-color: #ddd;
+  padding: 0.5rem;
+  display: flex;
+  gap: 10px;
+  border-bottom: 1px solid #ccc;
+}
+
+.toolbar button {
+  padding: 0.5rem 1rem;
+  background-color: #333;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.editor {
+  flex: 1;
+  padding: 1rem;
+  box-sizing: border-box;
+  background-color: white;
+}
+
+.editor textarea {
+  width: 100%;
+  height: 90vh;
+  resize: none;
+  border: 1px solid #ccc;
+  padding: 1rem;
+  font-family: 'Times New Roman', serif;
+  font-size: 14pt;
+}
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #print-section, #print-section * {
+    visibility: visible;
+  }
+
+  #print-section {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
