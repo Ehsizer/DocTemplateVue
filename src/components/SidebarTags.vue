@@ -1,45 +1,62 @@
 <template>
-  <aside class="sidebar">
+  <div class="sidebar-tags">
     <h3>Шаблоны</h3>
     <ul>
-      <li v-for="template in templates" :key="template.id">
-        <button @click="select(template.id)">
-          {{ template.title }}
-        </button>
+      <li
+        v-for="template in templatesStore.templates"
+        :key="template.id"
+        :class="{ active: template.id === templatesStore.selectedTemplate?.id }"
+        @click="selectTemplate(template.id)"
+      >
+        {{ template.title }}
       </li>
     </ul>
-  </aside>
+  </div>
 </template>
 
 <script setup>
 import { useTemplatesStore } from '../stores/templates'
 
-const store = useTemplatesStore()
-const templates = store.templates
+const templatesStore = useTemplatesStore()
 
-function select(id) {
-  store.selectTemplate(id)
+function selectTemplate(id) {
+  templatesStore.selectTemplate(id)
 }
 </script>
 
 <style scoped>
-.sidebar {
-  width: 240px;
-  background-color: #333;
-  color: white;
+.sidebar-tags {
   padding: 1rem;
-  height: 100vh;
-  box-sizing: border-box;
+  background-color: #f9f9f9;
+  border-bottom: 1px solid #ddd;
 }
-button {
-  background: none;
-  border: none;
-  color: white;
+
+.sidebar-tags h3 {
+  margin-top: 0;
+  font-size: 16px;
+  margin-bottom: 0.75rem;
+  color: #333;
+}
+
+.sidebar-tags ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-tags li {
+  padding: 0.5rem 0.75rem;
   cursor: pointer;
-  text-align: left;
-  padding: 0.5rem 0;
+  border-radius: 4px;
+  transition: background 0.2s;
 }
-button:hover {
-  text-decoration: underline;
+
+.sidebar-tags li:hover {
+  background-color: #e0e0e0;
+}
+
+.sidebar-tags li.active {
+  background-color: #007bff;
+  color: white;
 }
 </style>
